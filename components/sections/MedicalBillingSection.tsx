@@ -1,6 +1,7 @@
 import SectionNumber from "@/components/ui/SectionNumber";
 import AnimatedHeading from "@/components/ui/AnimatedHeading";
 import RevealText from "@/components/motion/RevealText";
+import { MagicBentoCard, MagicBentoGroup } from "@/components/Effects/MagicBento";
 import { billingFocusCards } from "@/data/experience";
 import {
   FileText,
@@ -47,12 +48,12 @@ export default function MedicalBillingSection() {
           </p>
         </RevealText>
 
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <MagicBentoGroup className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5" glowColor="56, 189, 248">
           {billingFocusCards.map((card, i) => {
             const Icon = ICONS[i % ICONS.length];
             return (
               <RevealText key={card.title} delay={(i % 3) * 0.08}>
-                <div className="group glass rounded-2xl p-6 h-full hover:border-[var(--cyan)]/40 hover:-translate-y-1 transition-all duration-300">
+                <MagicBentoCard className="group glass rounded-2xl p-6 h-full hover:border-[var(--cyan)]/40 hover:-translate-y-1 transition-all duration-300">
                   <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-[var(--blue)]/10 text-[var(--cyan)] mb-4 group-hover:bg-[var(--cyan)]/15 transition-colors">
                     <Icon size={18} />
                   </div>
@@ -62,11 +63,11 @@ export default function MedicalBillingSection() {
                   <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                     {card.description}
                   </p>
-                </div>
+                </MagicBentoCard>
               </RevealText>
             );
           })}
-        </div>
+        </MagicBentoGroup>
       </div>
     </section>
   );

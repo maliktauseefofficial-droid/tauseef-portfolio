@@ -19,7 +19,7 @@ export default function RevealText({
   as?: keyof React.JSX.IntrinsicElements;
   delay?: number;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -52,10 +52,29 @@ export default function RevealText({
     };
   }, [delay]);
 
-  const Comp = Tag as React.ElementType;
+  const setRef = (node: HTMLElement | null) => {
+    ref.current = node;
+  };
+
+  if (Tag === "h2") {
+    return (
+      <h2 ref={setRef} className={className}>
+        {children}
+      </h2>
+    );
+  }
+
+  if (Tag === "li") {
+    return (
+      <li ref={setRef} className={className}>
+        {children}
+      </li>
+    );
+  }
+
   return (
-    <Comp ref={ref} className={className}>
+    <div ref={setRef} className={className}>
       {children}
-    </Comp>
+    </div>
   );
 }

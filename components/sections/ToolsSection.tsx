@@ -1,6 +1,7 @@
 import SectionNumber from "@/components/ui/SectionNumber";
 import AnimatedHeading from "@/components/ui/AnimatedHeading";
 import ToolLogoCard from "@/components/ui/ToolLogoCard";
+import { MagicBentoGroup } from "@/components/Effects/MagicBento";
 import { tools, toolGroups } from "@/data/tools";
 
 const GROUP_DESCRIPTIONS: Record<string, string> = {
@@ -25,7 +26,7 @@ export default function ToolsSection() {
         </p>
       </div>
 
-      <div className="mt-16 space-y-16">
+      <MagicBentoGroup className="mt-16 space-y-16" glowColor="56, 189, 248">
         {toolGroups.map((group, gi) => {
           const groupTools = tools.filter((t) => t.group === group);
           const desc = GROUP_DESCRIPTIONS[group];
@@ -46,40 +47,21 @@ export default function ToolsSection() {
                 </div>
               </div>
 
-              <div className="relative overflow-hidden">
-                <div
-                  className="flex gap-4 w-max"
-                  style={{
-                    animation: `marquee${gi % 2 === 0 ? "" : "Rev"} ${
-                      groupTools.length * 7
-                    }s linear infinite`,
-                  }}
-                >
-                  {[...groupTools, ...groupTools].map((tool, i) => (
-                    <ToolLogoCard key={`${tool.name}-${i}`} tool={tool} />
+              <div className="max-w-7xl mx-auto px-6 lg:px-10">
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-[18px]">
+                  {groupTools.map((tool) => (
+                    <ToolLogoCard key={tool.name} tool={tool} />
                   ))}
                 </div>
-
-                {/* fade edges */}
-                <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[var(--background)] to-transparent z-10" />
-                <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[var(--background)] to-transparent z-10" />
               </div>
             </div>
           );
         })}
-      </div>
+      </MagicBentoGroup>
 
       <p className="max-w-7xl mx-auto px-6 lg:px-10 mt-12 text-xs text-[var(--text-tertiary)]">
         Software and platform names are trademarks of their respective owners.
       </p>
-
-      <style>{`
-        @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        @keyframes marqueeRev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-        @media (prefers-reduced-motion: reduce) {
-          [style*="animation"] { animation: none !important; }
-        }
-      `}</style>
     </section>
   );
 }

@@ -177,20 +177,20 @@ export default function HeroSection() {
 
         {/* ── Right — Portrait ── */}
         <div className="relative flex justify-center lg:justify-end">
-          <div className="relative w-[280px] sm:w-[340px] lg:w-[420px]">
+          <div className="relative w-[min(100%,280px)] sm:w-[340px] lg:w-[420px]">
             {/* Outer ambient glow */}
             <div className="absolute -inset-10 rounded-[2rem] bg-gradient-to-br from-[var(--blue)]/20 via-transparent to-[var(--gold)]/12 blur-3xl" />
             <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-[var(--cyan)]/8 via-transparent to-transparent blur-xl" />
 
             {/* Portrait card */}
-            <div className="relative rounded-[1.75rem] overflow-hidden border border-[var(--border-strong)] glass shadow-2xl">
+            <div className="relative aspect-[4/5] rounded-[1.5rem] overflow-hidden border border-[var(--border-strong)] glass shadow-2xl">
               <Image
                 src="/images/tauseef-portrait.png"
                 alt="Portrait of Tauseef Ur Rehman, Medical Billing and AR Specialist"
-                width={500}
-                height={620}
+                fill
                 priority
-                className="w-full h-auto object-cover"
+                sizes="(max-width: 640px) 280px, (max-width: 1024px) 340px, 420px"
+                className="object-cover"
               />
               {/* Cinematic gradient overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#05080D]/60 via-[#05080D]/5 to-transparent" />
@@ -210,7 +210,7 @@ export default function HeroSection() {
             </div>
 
             {/* Status badge */}
-            <div className="absolute -bottom-5 -left-6 glass rounded-xl px-4 py-3 w-52 border border-[var(--border-strong)] shadow-xl">
+            <div className="absolute -bottom-5 left-1/2 w-[calc(100%-1.5rem)] -translate-x-1/2 glass rounded-xl px-4 py-3 border border-[var(--border-strong)] shadow-xl sm:-left-6 sm:left-auto sm:w-52 sm:translate-x-0">
               <p className="text-[10px] tracking-wide-label uppercase text-[var(--text-tertiary)]">
                 Current Status
               </p>
@@ -221,7 +221,7 @@ export default function HeroSection() {
             </div>
 
             {/* Corner badges */}
-            <div className="absolute -top-5 -right-3 flex flex-col gap-2">
+            <div className="absolute -top-5 -right-2 hidden flex-col gap-2 sm:flex">
               <div className="glass rounded-xl px-4 py-2.5 text-right border border-[var(--border)] shadow-lg">
                 <p className="font-display text-xl text-[var(--gold)]">01</p>
                 <p className="text-[10px] text-[var(--text-tertiary)] tracking-wide-label uppercase">

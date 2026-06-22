@@ -1,0 +1,33 @@
+.lanyard-wrapper {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: scale(1);
+  transform-origin: center;
+}
+
+.lanyard-wrapper canvas {
+  display: block;
+}
+
+.lanyard-hero-shell {
+  position: relative;
+  width: min(100%, 440px);
+  height: 420px;
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+.lanyard-hero-shell .lanyard-wrapper {
+  height: 100%;
+}
+
+@media (max-width: 768px) {
+  .lanyard-hero-shell {
+    height: 320px;
+  }
+}

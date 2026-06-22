@@ -66,53 +66,20 @@ button:focus-visible,
   letter-spacing: 0.22em;
 }
 
-/* ---------- Live smoke / atmosphere background ---------- */
+/* ---------- Atmosphere background (static base; animated layer handled by GridScan) ---------- */
 .atmosphere {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: radial-gradient(circle at 18% 8%, rgba(59,130,246,0.10), transparent 45%),
-              radial-gradient(circle at 82% 78%, rgba(213,176,120,0.07), transparent 50%),
+  /* Keep a very subtle static base so there's colour even before the effect layer loads */
+  background: radial-gradient(circle at 18% 8%, rgba(59,130,246,0.05), transparent 45%),
+              radial-gradient(circle at 82% 78%, rgba(213,176,120,0.04), transparent 50%),
               var(--background);
 }
 
-.atmosphere::before,
-.atmosphere::after {
-  content: "";
-  position: absolute;
-  inset: -20%;
-  background-image:
-    radial-gradient(closest-side, rgba(56,189,248,0.10), transparent 70%),
-    radial-gradient(closest-side, rgba(213,176,120,0.08), transparent 70%);
-  background-repeat: no-repeat;
-  background-size: 60% 60%, 50% 50%;
-  background-position: 10% 20%, 90% 80%;
-  filter: blur(60px);
-  animation: smokeDrift 38s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-.atmosphere::after {
-  background-image:
-    radial-gradient(closest-side, rgba(59,130,246,0.09), transparent 70%),
-    radial-gradient(closest-side, rgba(255,255,255,0.03), transparent 70%);
-  background-size: 45% 45%, 35% 35%;
-  background-position: 75% 15%, 20% 85%;
-  animation: smokeDrift2 46s ease-in-out infinite alternate;
-}
-
-@keyframes smokeDrift {
-  0%   { transform: translate3d(-3%, -2%, 0) scale(1); }
-  50%  { transform: translate3d(3%, 2%, 0) scale(1.08); }
-  100% { transform: translate3d(-2%, 3%, 0) scale(1); }
-}
-@keyframes smokeDrift2 {
-  0%   { transform: translate3d(2%, 3%, 0) scale(1.05); }
-  50%  { transform: translate3d(-3%, -1%, 0) scale(1); }
-  100% { transform: translate3d(2%, -2%, 0) scale(1.1); }
-}
+/* ::before / ::after smoke animations removed; GridScan supplies the animated background layer */
 
 .atmosphere-grain {
   position: absolute;
@@ -185,8 +152,4 @@ button:focus-visible,
   }
 }
 
-@media (max-width: 768px) {
-  .atmosphere::before, .atmosphere::after {
-    filter: blur(40px);
-  }
-}
+/* atmosphere::before/after removed; mobile background handled by GridScan */

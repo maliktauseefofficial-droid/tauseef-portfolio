@@ -2,6 +2,7 @@ import SectionNumber from "@/components/ui/SectionNumber";
 import AnimatedHeading from "@/components/ui/AnimatedHeading";
 import RevealText from "@/components/motion/RevealText";
 import ProjectCard from "@/components/ui/ProjectCard";
+import { MagicBentoGroup } from "@/components/Effects/MagicBento";
 import { projects } from "@/data/projects";
 
 export default function ProjectsSection() {
@@ -23,11 +24,11 @@ export default function ProjectsSection() {
           </p>
         </RevealText>
 
-        <div className="mt-12">
+        <MagicBentoGroup className="mt-12" glowColor="56, 189, 248">
           {projects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
-        </div>
+        </MagicBentoGroup>
       </div>
     </section>
   );
